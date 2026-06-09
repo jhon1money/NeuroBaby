@@ -9,7 +9,7 @@ const tagStyles = [
 
 export default function Specialists() {
   return (
-    <section id="especialistas" className="relative overflow-hidden bg-gradient-to-b from-white via-neuro-blue/[0.045] to-white px-4 py-20 sm:px-6 lg:px-8">
+    <section id="especialistas" className="relative overflow-hidden bg-gradient-to-b from-white via-neuro-blue/[0.045] to-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="absolute -left-20 top-24 h-56 w-56 rounded-full bg-neuro-pink/10 blur-3xl" />
       <div className="absolute -right-20 bottom-24 h-72 w-72 rounded-full bg-neuro-yellow/20 blur-3xl" />
 
@@ -33,13 +33,13 @@ export default function Specialists() {
           </a>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mobile-scroll -mx-4 mt-10 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {specialists.map((person, index) => (
             <article
               key={person.name}
               data-reveal="zoom"
               style={{ "--reveal-delay": `${index * 70}ms` }}
-              className="magnetic-card group relative overflow-hidden rounded-[2rem] border border-neuro-blue/10 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+              className="magnetic-card group relative min-w-[84%] snap-start overflow-hidden rounded-[2rem] border border-neuro-blue/10 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl sm:min-w-0"
             >
               <div className="relative overflow-hidden rounded-[1.6rem] bg-neuro-blue/5">
                 <img

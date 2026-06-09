@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import AmbientBackground from "./components/AmbientBackground.jsx";
+import AdminPortal from "./components/AdminPortal.jsx";
 import FloatingActions from "./components/FloatingActions.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
+import BookingScheduler from "./components/BookingScheduler.jsx";
 import StatsCounter from "./components/StatsCounter.jsx";
 import Services from "./components/Services.jsx";
 import Specialists from "./components/Specialists.jsx";
@@ -12,6 +14,10 @@ import Footer from "./components/Footer.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 
 export default function App() {
+  const normalizedPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const isBookingPage = normalizedPath === "/agendar";
+  const isAdminPage = normalizedPath === "/admin";
+
   useEffect(() => {
     const revealItems = document.querySelectorAll("[data-reveal]");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,7 +58,7 @@ export default function App() {
       window.removeEventListener("scroll", revealPassedItems);
       window.removeEventListener("resize", revealPassedItems);
     };
-  }, []);
+  }, [isBookingPage]);
 
   useEffect(() => {
     const cards = document.querySelectorAll(".magnetic-card");
@@ -70,23 +76,33 @@ export default function App() {
     return () => cards.forEach((card) => card.removeEventListener("pointermove", handlePointerMove));
   }, []);
 
+  if (isAdminPage) {
+    return <AdminPortal />;
+  }
+
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-white text-gray-950">
+    <div className="relative min-h-screen overflow-x-clip bg-white pb-24 text-gray-950 md:pb-0">
       <ScrollProgress />
       <AmbientBackground />
       <div className="relative z-10">
-        <Navbar />
+        <Navbar isBookingPage={isBookingPage} />
         <main>
-          <Hero />
-          <StatsCounter />
-          <Services />
-          <Specialists />
-          <Testimonials />
-          <FinalCTA />
+          {isBookingPage ? (
+            <BookingScheduler />
+          ) : (
+            <>
+              <Hero />
+              <StatsCounter />
+              <Services />
+              <Specialists />
+              <Testimonials />
+              <FinalCTA />
+            </>
+          )}
         </main>
         <Footer />
       </div>
-      <FloatingActions />
+      {!isBookingPage && <FloatingActions />}
     </div>
   );
 }

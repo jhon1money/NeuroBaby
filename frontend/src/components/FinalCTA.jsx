@@ -28,11 +28,11 @@ export default function FinalCTA() {
               WhatsApp
             </a>
             <a
-              href={officialLinks.contact}
+              href="/agendar"
               className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl border border-white/40 bg-white/10 px-8 py-4 text-base font-black text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20"
             >
               <CalendarCheck className="h-5 w-5" />
-              Formulario oficial
+              Agendar evaluaci&oacute;n
             </a>
           </div>
 
